@@ -3,7 +3,7 @@
  * Plugin Name:       Hi360x AI Sales Agent for WooCommerce
  * Plugin URI:        https://hi360x.us
  * Description:       Add a Hi360x AI sales agent to your WooCommerce store: live chat that answers from your real catalog and stock, builds the cart, and sends shoppers to checkout.
- * Version:           0.3.3
+ * Version:           0.3.4
  * Author:            360 Technologies USA LLC
  * Author URI:        https://360techusa.com
  * License:           GPL-2.0-or-later
@@ -19,9 +19,24 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'HI360X_WIDGET_VERSION', '0.3.3' );
+define( 'HI360X_WIDGET_VERSION', '0.3.4' );
 define( 'HI360X_WIDGET_OPTION', 'hi360x_agent_widget_settings' );
 define( 'HI360X_WIDGET_SCRIPT_URL', 'https://api.hi360x.us/javascripts/widget-embed.js' );
+
+/**
+ * Carga la traducción incluida en /languages (español incluido).
+ * Los paquetes de idioma de WordPress.org tienen prioridad si existen.
+ */
+add_action(
+	'init',
+	function () {
+		load_plugin_textdomain(
+			'hi360x-ai-sales-agent-for-woocommerce',
+			false,
+			dirname( plugin_basename( __FILE__ ) ) . '/languages'
+		);
+	}
+);
 
 /**
  * Valores por defecto.
@@ -135,7 +150,7 @@ function hi360x_widget_sanitize( $input ) {
 		add_settings_error(
 			HI360X_WIDGET_OPTION,
 			'hi360x_invalid_widget_id',
-			__( 'El Widget ID no tiene el formato esperado (UUID). Cópialo del Integration snippet de Hi360x, en data-widget.', 'hi360x-ai-sales-agent-for-woocommerce' ),
+			__( 'The Widget ID does not have the expected format (UUID). Copy it from the Hi360x Integration snippet, in data-widget.', 'hi360x-ai-sales-agent-for-woocommerce' ),
 			'error'
 		);
 		$widget_id = '';
@@ -145,7 +160,7 @@ function hi360x_widget_sanitize( $input ) {
 		add_settings_error(
 			HI360X_WIDGET_OPTION,
 			'hi360x_placeholder_token',
-			__( 'Ese es el token de ejemplo (YOUR_TOKEN). En Hi360x crea o copia un token activo real del widget y pégalo aquí.', 'hi360x-ai-sales-agent-for-woocommerce' ),
+			__( 'That is the example token (YOUR_TOKEN). In Hi360x, create or copy a real active widget token and paste it here.', 'hi360x-ai-sales-agent-for-woocommerce' ),
 			'error'
 		);
 		$token = '';
@@ -187,19 +202,19 @@ function hi360x_widget_settings_page() {
 	?>
 	<div class="wrap">
 		<h1><?php esc_html_e( 'Hi360x Agent Widget', 'hi360x-ai-sales-agent-for-woocommerce' ); ?></h1>
-		<p><?php esc_html_e( 'Conecta tu agente de texto de Hi360x a este sitio de WordPress/WooCommerce en tres pasos:', 'hi360x-ai-sales-agent-for-woocommerce' ); ?></p>
+		<p><?php esc_html_e( 'Connect your Hi360x text agent to this WordPress/WooCommerce site in three steps:', 'hi360x-ai-sales-agent-for-woocommerce' ); ?></p>
 		<ol>
-			<li><?php esc_html_e( 'En Hi360x, abre Chat Widgets y pulsa Edit Widget en el widget de tu agente.', 'hi360x-ai-sales-agent-for-woocommerce' ); ?></li>
+			<li><?php esc_html_e( 'In Hi360x, open Chat Widgets and click Edit Widget on your agent widget.', 'hi360x-ai-sales-agent-for-woocommerce' ); ?></li>
 			<li>
 				<?php
 				printf(
 					/* translators: %s: site URL */
-					esc_html__( 'En Allowed origins agrega la URL de este sitio: %s', 'hi360x-ai-sales-agent-for-woocommerce' ),
+					esc_html__( 'In Allowed origins, add this site URL: %s', 'hi360x-ai-sales-agent-for-woocommerce' ),
 					'<code>' . esc_html( $site_url ) . '</code>'
 				);
 				?>
 			</li>
-			<li><?php esc_html_e( 'Copia del Integration snippet el valor de data-widget (Widget ID) y tu token activo (data-token), pégalos abajo, activa el widget y guarda. También puedes pegar el snippet completo en el campo Widget ID y el plugin extrae ambos valores.', 'hi360x-ai-sales-agent-for-woocommerce' ); ?></li>
+			<li><?php esc_html_e( 'From the Integration snippet, copy the data-widget value (Widget ID) and your active token (data-token), paste them below, enable the widget and save. You can also paste the full snippet into the Widget ID field and the plugin will extract both values.', 'hi360x-ai-sales-agent-for-woocommerce' ); ?></li>
 		</ol>
 
 		<?php settings_errors( HI360X_WIDGET_OPTION ); ?>
@@ -208,8 +223,8 @@ function hi360x_widget_settings_page() {
 			<?php settings_fields( 'hi360x_widget_group' ); ?>
 			<table class="form-table" role="presentation">
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Estado', 'hi360x-ai-sales-agent-for-woocommerce' ); ?></th>
-					<td><?php hi360x_widget_checkbox( $settings, 'enabled', __( 'Activar el widget en el sitio', 'hi360x-ai-sales-agent-for-woocommerce' ) ); ?></td>
+					<th scope="row"><?php esc_html_e( 'Status', 'hi360x-ai-sales-agent-for-woocommerce' ); ?></th>
+					<td><?php hi360x_widget_checkbox( $settings, 'enabled', __( 'Enable the widget on the site', 'hi360x-ai-sales-agent-for-woocommerce' ) ); ?></td>
 				</tr>
 				<tr>
 					<th scope="row">
@@ -217,44 +232,44 @@ function hi360x_widget_settings_page() {
 					</th>
 					<td>
 						<input type="text" id="hi360x-widget-id" name="<?php echo esc_attr( HI360X_WIDGET_OPTION . '[widget_id]' ); ?>" value="<?php echo esc_attr( $settings['widget_id'] ); ?>" class="regular-text code" placeholder="00000000-0000-0000-0000-000000000000" autocomplete="off" />
-						<p class="description"><?php esc_html_e( 'Valor de data-widget en el Integration snippet de Hi360x.', 'hi360x-ai-sales-agent-for-woocommerce' ); ?></p>
+						<p class="description"><?php esc_html_e( 'The data-widget value from the Hi360x Integration snippet.', 'hi360x-ai-sales-agent-for-woocommerce' ); ?></p>
 					</td>
 				</tr>
 				<tr>
 					<th scope="row">
-						<label for="hi360x-token"><?php esc_html_e( 'Token del widget', 'hi360x-ai-sales-agent-for-woocommerce' ); ?></label>
+						<label for="hi360x-token"><?php esc_html_e( 'Widget token', 'hi360x-ai-sales-agent-for-woocommerce' ); ?></label>
 					</th>
 					<td>
 						<input type="password" id="hi360x-token" name="<?php echo esc_attr( HI360X_WIDGET_OPTION . '[token]' ); ?>" value="<?php echo esc_attr( $settings['token'] ); ?>" class="regular-text code" autocomplete="new-password" />
-						<p class="description"><?php esc_html_e( 'Token activo del widget en Hi360x (data-token). No uses el texto de ejemplo YOUR_TOKEN.', 'hi360x-ai-sales-agent-for-woocommerce' ); ?></p>
+						<p class="description"><?php esc_html_e( 'Active widget token in Hi360x (data-token). Do not use the YOUR_TOKEN example text.', 'hi360x-ai-sales-agent-for-woocommerce' ); ?></p>
 					</td>
 				</tr>
 				<tr>
 					<th scope="row">
-						<label for="hi360x-api-key"><?php esc_html_e( 'Clave API transaccional', 'hi360x-ai-sales-agent-for-woocommerce' ); ?></label>
+						<label for="hi360x-api-key"><?php esc_html_e( 'Transactional API key', 'hi360x-ai-sales-agent-for-woocommerce' ); ?></label>
 					</th>
 					<td>
 						<input type="text" id="hi360x-api-key" name="<?php echo esc_attr( HI360X_WIDGET_OPTION . '[api_key]' ); ?>" value="<?php echo esc_attr( $settings['api_key'] ); ?>" class="regular-text code" autocomplete="off" readonly />
 						<p class="description">
-							<?php esc_html_e( 'Clave secreta que Hi360x usa para consultar el catálogo real y crear carritos (header X-Hi360x-Key). Se genera al guardar. No la compartas públicamente.', 'hi360x-ai-sales-agent-for-woocommerce' ); ?><br />
+							<?php esc_html_e( 'Secret key Hi360x uses to query your real catalog and build carts (X-Hi360x-Key header). It is generated when you save. Do not share it publicly.', 'hi360x-ai-sales-agent-for-woocommerce' ); ?><br />
 							<code><?php echo esc_html( rest_url( 'hi360x/v1/agent' ) ); ?></code><br />
 							<code><?php echo esc_html( rest_url( 'hi360x/v1/catalog' ) ); ?></code><br />
 							<code><?php echo esc_html( rest_url( 'hi360x/v1/cart-link' ) ); ?></code><br />
 							<label>
 								<input type="checkbox" name="<?php echo esc_attr( HI360X_WIDGET_OPTION . '[regenerate_api_key]' ); ?>" value="1" />
-								<?php esc_html_e( 'Regenerar la clave al guardar (la anterior dejará de funcionar)', 'hi360x-ai-sales-agent-for-woocommerce' ); ?>
+								<?php esc_html_e( 'Regenerate the key on save (the previous one will stop working)', 'hi360x-ai-sales-agent-for-woocommerce' ); ?>
 							</label>
 						</p>
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Dónde no mostrarlo', 'hi360x-ai-sales-agent-for-woocommerce' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Where to hide it', 'hi360x-ai-sales-agent-for-woocommerce' ); ?></th>
 					<td>
 						<fieldset>
-							<?php hi360x_widget_checkbox( $settings, 'exclude_checkout', __( 'Ocultar en el checkout de WooCommerce (recomendado)', 'hi360x-ai-sales-agent-for-woocommerce' ) ); ?><br />
-							<?php hi360x_widget_checkbox( $settings, 'exclude_cart', __( 'Ocultar en el carrito', 'hi360x-ai-sales-agent-for-woocommerce' ) ); ?><br />
-							<?php hi360x_widget_checkbox( $settings, 'exclude_account', __( 'Ocultar en Mi cuenta', 'hi360x-ai-sales-agent-for-woocommerce' ) ); ?><br />
-							<?php hi360x_widget_checkbox( $settings, 'hide_for_admins', __( 'Ocultar para administradores conectados', 'hi360x-ai-sales-agent-for-woocommerce' ) ); ?>
+							<?php hi360x_widget_checkbox( $settings, 'exclude_checkout', __( 'Hide on the WooCommerce checkout (recommended)', 'hi360x-ai-sales-agent-for-woocommerce' ) ); ?><br />
+							<?php hi360x_widget_checkbox( $settings, 'exclude_cart', __( 'Hide on the cart', 'hi360x-ai-sales-agent-for-woocommerce' ) ); ?><br />
+							<?php hi360x_widget_checkbox( $settings, 'exclude_account', __( 'Hide on My Account', 'hi360x-ai-sales-agent-for-woocommerce' ) ); ?><br />
+							<?php hi360x_widget_checkbox( $settings, 'hide_for_admins', __( 'Hide for logged-in administrators', 'hi360x-ai-sales-agent-for-woocommerce' ) ); ?>
 						</fieldset>
 					</td>
 				</tr>
@@ -262,23 +277,23 @@ function hi360x_widget_settings_page() {
 			<?php submit_button(); ?>
 		</form>
 
-		<h2><?php esc_html_e( 'Comprobación rápida', 'hi360x-ai-sales-agent-for-woocommerce' ); ?></h2>
+		<h2><?php esc_html_e( 'Quick check', 'hi360x-ai-sales-agent-for-woocommerce' ); ?></h2>
 		<ul style="list-style: disc; margin-left: 20px;">
 			<li>
 				<?php
 				echo ! empty( $settings['enabled'] )
-					? esc_html__( 'Widget activado en los ajustes.', 'hi360x-ai-sales-agent-for-woocommerce' )
-					: esc_html__( 'Widget desactivado: actívalo y guarda para verlo en el sitio.', 'hi360x-ai-sales-agent-for-woocommerce' );
+					? esc_html__( 'Widget enabled in the settings.', 'hi360x-ai-sales-agent-for-woocommerce' )
+					: esc_html__( 'Widget disabled: enable it and save to see it on the site.', 'hi360x-ai-sales-agent-for-woocommerce' );
 				?>
 			</li>
 			<li>
 				<?php
 				echo $ready
-					? esc_html__( 'Widget ID y token guardados.', 'hi360x-ai-sales-agent-for-woocommerce' )
-					: esc_html__( 'Falta el Widget ID o el token.', 'hi360x-ai-sales-agent-for-woocommerce' );
+					? esc_html__( 'Widget ID and token saved.', 'hi360x-ai-sales-agent-for-woocommerce' )
+					: esc_html__( 'The Widget ID or the token is missing.', 'hi360x-ai-sales-agent-for-woocommerce' );
 				?>
 			</li>
-			<li><?php esc_html_e( 'Si el widget no aparece, revisa en Hi360x que el widget esté Activo, que el token no esté revocado y que Allowed origins contenga la URL exacta de este sitio (con https).', 'hi360x-ai-sales-agent-for-woocommerce' ); ?></li>
+			<li><?php esc_html_e( 'If the widget does not appear, check in Hi360x that the widget is Active, that the token is not revoked, and that Allowed origins contains the exact URL of this site (with https).', 'hi360x-ai-sales-agent-for-woocommerce' ); ?></li>
 		</ul>
 	</div>
 	<?php
@@ -365,9 +380,9 @@ add_action(
 		if ( ! empty( $settings['enabled'] ) && ( '' === $settings['widget_id'] || '' === $settings['token'] ) ) {
 			printf(
 				'<div class="notice notice-warning"><p>%s <a href="%s">%s</a></p></div>',
-				esc_html__( 'Hi360x Agent Widget está activado pero falta el Widget ID o el token.', 'hi360x-ai-sales-agent-for-woocommerce' ),
+				esc_html__( 'Hi360x Agent Widget is enabled but the Widget ID or the token is missing.', 'hi360x-ai-sales-agent-for-woocommerce' ),
 				esc_url( admin_url( 'options-general.php?page=hi360x-ai-sales-agent-for-woocommerce' ) ),
-				esc_html__( 'Completar la configuración', 'hi360x-ai-sales-agent-for-woocommerce' )
+				esc_html__( 'Complete the setup', 'hi360x-ai-sales-agent-for-woocommerce' )
 			);
 		}
 	}
@@ -376,7 +391,7 @@ add_action(
 add_filter(
 	'plugin_action_links_' . plugin_basename( __FILE__ ),
 	function ( $links ) {
-		$links[] = '<a href="' . esc_url( admin_url( 'options-general.php?page=hi360x-ai-sales-agent-for-woocommerce' ) ) . '">' . esc_html__( 'Ajustes', 'hi360x-ai-sales-agent-for-woocommerce' ) . '</a>';
+		$links[] = '<a href="' . esc_url( admin_url( 'options-general.php?page=hi360x-ai-sales-agent-for-woocommerce' ) ) . '">' . esc_html__( 'Settings', 'hi360x-ai-sales-agent-for-woocommerce' ) . '</a>';
 		return $links;
 	}
 );
@@ -440,7 +455,7 @@ function hi360x_api_product_data( $product ) {
 
 function hi360x_api_catalog( $request ) {
 	if ( ! function_exists( 'wc_get_products' ) ) {
-		return new WP_Error( 'hi360x_no_woocommerce', 'WooCommerce no está activo.', array( 'status' => 503 ) );
+		return new WP_Error( 'hi360x_no_woocommerce', __( 'WooCommerce is not active.', 'hi360x-ai-sales-agent-for-woocommerce' ), array( 'status' => 503 ) );
 	}
 	$search = sanitize_text_field( (string) $request->get_param( 'q' ) );
 	$args   = array(
@@ -468,7 +483,7 @@ function hi360x_api_catalog( $request ) {
 
 function hi360x_api_cart_link( $request ) {
 	if ( ! function_exists( 'wc_get_product' ) ) {
-		return new WP_Error( 'hi360x_no_woocommerce', 'WooCommerce no está activo.', array( 'status' => 503 ) );
+		return new WP_Error( 'hi360x_no_woocommerce', __( 'WooCommerce is not active.', 'hi360x-ai-sales-agent-for-woocommerce' ), array( 'status' => 503 ) );
 	}
 	$items = $request->get_param( 'items' );
 
@@ -497,7 +512,7 @@ function hi360x_api_cart_link( $request ) {
 	}
 
 	if ( ! is_array( $items ) || empty( $items ) || count( $items ) > 20 ) {
-		return new WP_Error( 'hi360x_bad_items', 'Envía items: lista de {sku o id, quantity}, o items_text "SKU:cantidad,SKU:cantidad".', array( 'status' => 400 ) );
+		return new WP_Error( 'hi360x_bad_items', __( 'Send items: a list of {sku or id, quantity}, or items_text "SKU:quantity,SKU:quantity".', 'hi360x-ai-sales-agent-for-woocommerce' ), array( 'status' => 400 ) );
 	}
 
 	$resolved = array();
@@ -514,7 +529,11 @@ function hi360x_api_cart_link( $request ) {
 		if ( ! $product || 'publish' !== $product->get_status() || ! $product->is_purchasable() || ! $product->is_in_stock() ) {
 			return new WP_Error(
 				'hi360x_product_unavailable',
-				'Producto no disponible: ' . ( isset( $item['sku'] ) ? sanitize_text_field( $item['sku'] ) : (string) ( $item['id'] ?? '' ) ),
+				sprintf(
+				/* translators: %s: SKU or product ID */
+				__( 'Product not available: %s', 'hi360x-ai-sales-agent-for-woocommerce' ),
+				isset( $item['sku'] ) ? sanitize_text_field( $item['sku'] ) : (string) ( $item['id'] ?? '' )
+			),
 				array( 'status' => 422 )
 			);
 		}
@@ -545,12 +564,12 @@ function hi360x_api_cart_link( $request ) {
 
 function hi360x_api_order_status( $request ) {
 	if ( ! function_exists( 'wc_get_order' ) ) {
-		return new WP_Error( 'hi360x_no_woocommerce', 'WooCommerce no está activo.', array( 'status' => 503 ) );
+		return new WP_Error( 'hi360x_no_woocommerce', __( 'WooCommerce is not active.', 'hi360x-ai-sales-agent-for-woocommerce' ), array( 'status' => 503 ) );
 	}
 	$order = wc_get_order( (int) $request->get_param( 'order_id' ) );
 	$email = sanitize_email( (string) $request->get_param( 'email' ) );
 	if ( ! $order || '' === $email || 0 !== strcasecmp( $order->get_billing_email(), $email ) ) {
-		return new WP_Error( 'hi360x_order_not_found', 'Pedido no encontrado con esos datos.', array( 'status' => 404 ) );
+		return new WP_Error( 'hi360x_order_not_found', __( 'No order found with those details.', 'hi360x-ai-sales-agent-for-woocommerce' ), array( 'status' => 404 ) );
 	}
 	$items = array();
 	foreach ( $order->get_items() as $item ) {
@@ -590,7 +609,7 @@ function hi360x_api_agent_router( $request ) {
 		case 'order-status':
 			return hi360x_api_order_status( $request );
 		default:
-			return new WP_Error( 'hi360x_bad_action', 'action debe ser catalog, cart u order.', array( 'status' => 400 ) );
+			return new WP_Error( 'hi360x_bad_action', __( 'action must be catalog, cart or order.', 'hi360x-ai-sales-agent-for-woocommerce' ), array( 'status' => 400 ) );
 	}
 }
 
@@ -667,7 +686,7 @@ add_action(
 		$items = get_transient( 'hi360x_cart_' . $token );
 		if ( ! is_array( $items ) || empty( $items ) ) {
 			if ( function_exists( 'wc_add_notice' ) ) {
-				wc_add_notice( __( 'Este enlace de carrito expiró. Pídele a nuestro asistente que lo genere de nuevo.', 'hi360x-ai-sales-agent-for-woocommerce' ), 'notice' );
+				wc_add_notice( __( 'This cart link has expired. Ask our assistant to generate a new one.', 'hi360x-ai-sales-agent-for-woocommerce' ), 'notice' );
 			}
 			wp_safe_redirect( wc_get_cart_url() );
 			exit;

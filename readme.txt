@@ -4,7 +4,7 @@ Tags: ai chat, sales agent, woocommerce, live chat, chatbot
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.3.3
+Stable tag: 0.3.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -69,6 +69,11 @@ No. The plugin stores only its settings. Visitor chat is processed by the Hi360x
 Yes. The plugin is the connector; the AI agent runs on Hi360x (paid service with free trial). Without a Hi360x widget ID and token, the plugin does nothing.
 
 == Changelog ==
+
+= 0.3.4 =
+* Full internationalization: English source strings with bundled Spanish translation (es_ES, es_MX, es_US) in /languages.
+* Transactional API error messages are now translatable.
+
 
 = 0.3.3 =
 * Added the Requires Plugins: woocommerce header so WordPress enforces the WooCommerce dependency.

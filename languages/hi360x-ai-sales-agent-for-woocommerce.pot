@@ -1,0 +1,132 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Hi360x AI Sales Agent for WooCommerce 0.3.4\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/hi360x-ai-sales-agent-for-woocommerce\n"
+"POT-Creation-Date: 2026-12-24 18:30-0500\n"
+"PO-Revision-Date: 2026-12-24 18:30-0500\n"
+"Last-Translator: 360 Technologies USA LLC\n"
+"Language-Team: LANGUAGE\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: hi360x-ai-sales-agent-for-woocommerce\n"
+
+
+msgid "Hi360x Agent Widget"
+msgstr ""
+
+msgid "Hi360x Agent"
+msgstr ""
+
+msgid "The Widget ID does not have the expected format (UUID). Copy it from the Hi360x Integration snippet, in data-widget."
+msgstr ""
+
+msgid "That is the example token (YOUR_TOKEN). In Hi360x, create or copy a real active widget token and paste it here."
+msgstr ""
+
+msgid "Connect your Hi360x text agent to this WordPress/WooCommerce site in three steps:"
+msgstr ""
+
+msgid "In Hi360x, open Chat Widgets and click Edit Widget on your agent widget."
+msgstr ""
+
+msgid "In Allowed origins, add this site URL: %s"
+msgstr ""
+
+msgid "From the Integration snippet, copy the data-widget value (Widget ID) and your active token (data-token), paste them below, enable the widget and save. You can also paste the full snippet into the Widget ID field and the plugin will extract both values."
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Enable the widget on the site"
+msgstr ""
+
+msgid "Widget ID"
+msgstr ""
+
+msgid "The data-widget value from the Hi360x Integration snippet."
+msgstr ""
+
+msgid "Widget token"
+msgstr ""
+
+msgid "Active widget token in Hi360x (data-token). Do not use the YOUR_TOKEN example text."
+msgstr ""
+
+msgid "Transactional API key"
+msgstr ""
+
+msgid "Secret key Hi360x uses to query your real catalog and build carts (X-Hi360x-Key header). It is generated when you save. Do not share it publicly."
+msgstr ""
+
+msgid "Regenerate the key on save (the previous one will stop working)"
+msgstr ""
+
+msgid "Where to hide it"
+msgstr ""
+
+msgid "Hide on the WooCommerce checkout (recommended)"
+msgstr ""
+
+msgid "Hide on the cart"
+msgstr ""
+
+msgid "Hide on My Account"
+msgstr ""
+
+msgid "Hide for logged-in administrators"
+msgstr ""
+
+msgid "Quick check"
+msgstr ""
+
+msgid "Widget enabled in the settings."
+msgstr ""
+
+msgid "Widget disabled: enable it and save to see it on the site."
+msgstr ""
+
+msgid "Widget ID and token saved."
+msgstr ""
+
+msgid "The Widget ID or the token is missing."
+msgstr ""
+
+msgid "If the widget does not appear, check in Hi360x that the widget is Active, that the token is not revoked, and that Allowed origins contains the exact URL of this site (with https)."
+msgstr ""
+
+msgid "Hi360x Agent Widget is enabled but the Widget ID or the token is missing."
+msgstr ""
+
+msgid "Complete the setup"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "This cart link has expired. Ask our assistant to generate a new one."
+msgstr ""
+
+msgid "WooCommerce is not active."
+msgstr ""
+
+msgid "Send items: a list of {sku or id, quantity}, or items_text \"SKU:quantity,SKU:quantity\"."
+msgstr ""
+
+msgid "Product not available: %s"
+msgstr ""
+
+msgid "No order found with those details."
+msgstr ""
+
+msgid "action must be catalog, cart or order."
+msgstr ""
+
+msgid "Hi360x AI Sales Agent for WooCommerce"
+msgstr ""
+
+msgid "Add a Hi360x AI sales agent to your WooCommerce store: live chat that answers from your real catalog and stock, builds the cart, and sends shoppers to checkout."
+msgstr ""
